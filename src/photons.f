@@ -155,7 +155,9 @@
 c      write(*,'(a,1p10g12.4)')'phrec ',fr,gv1(:,4),gv(:,4)
 c      write(*,'(1p10g12.4)')cod,xi,pxi,yi,pyi
       pzi=1.d0+pxy2dpz(cod(2),cod(4))
-      dpa=dp*matmul(gv1(:,1:3),[cod(2),cod(4),pzi])
+c     gv1 is already rotated so that gv1(:,3) points along (px,py,pz):
+c     applying the angles to gv1 again would double them. Use the reference frame gv.
+      dpa=dp*matmul(gv(:,1:3),[cod(2),cod(4),pzi])
       c1=( cost*ppx1+sint*ppy1)/pp
       s1=(-sint*ppx1+cost*ppy1)/pp
       c2=(c1-s1)*(c1+s1)
