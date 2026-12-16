@@ -495,7 +495,7 @@ c      write(*,'(a,1p10g12.4)')'tbende-2 ',cod(1:5)
           if(n == 0)then
             call tbendef1(trans,cod,beam,srot,al0,phi0,fb1,rbl,enarad)
           elseif(n == ndiv+1)then
-            call tbendef1(trans,cod,beam,srot,al0,phi0,fb2,rbh,.false.)
+            call tbendef1(trans,cod,beam,srot,al0,phi0,fb2,rbh,enarad)
             alr=f2r
             phi1=alr*rbl/al0*phi0
           else
