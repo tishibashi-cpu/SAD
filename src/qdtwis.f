@@ -451,10 +451,11 @@ c      return
       integer*4 ,intent(inout):: iclast
       integer*4 itwk,itwl,itwk1,ibg,ibe,itwe,ibe1,itwbe
       real*8 ,intent(inout):: ctrans(4,7)
-      real*8 ,intent(out):: trans(4,5),dtrans(4,5),dcod(6)
+      real*8 ,intent(inout):: trans(4,5)
+      real*8 ,intent(inout):: dtrans(4,5),dcod(6)
       real*8 trans2(4,5),trans3(4,5),trans1(4,5),transe(4,5),
      $     transe2(4,5),cod2(6),code(6),dcode(6),w
-      logical*4 over
+      logical*4 over,codfnd
       logical*4 ,intent(in):: trpt1
 c      equivalence (trans2,trans2s)
       itwk=itwissp(k)
@@ -472,12 +473,14 @@ c      equivalence (trans2,trans2s)
         fbound1=fbound
         fbound1%lb=iclast
         fbound1%fb=ctrans(4,7)
-        call qcod(1,fbound1,trans3,cod2,.true.,over)
+        codfnd=.true.
+        call qcod(1,fbound1,trans3,cod2,codfnd,over)
         trans2=tmultr45(ctrans(:,1:5),trans3)
       else
         cod2(1:5)=utwiss(mfitdx:mfitdz, idp,itwk1)+w*dcod(1:5)
         if(ibg == 0 .or. l <= max(ibg,ibe))then
-          call qcod(1,fbound,trans2,cod2,.true.,over)
+          codfnd=.true.
+          call qcod(1,fbound,trans2,cod2,codfnd,over)
         else
           if(ibg .lt. ibe)then
             ibe1=ibe+1
@@ -487,7 +490,8 @@ c      equivalence (trans2,trans2s)
             fbound1=fbound
             fbound1%le=ibe1
             fbound1%fe=0.d0
-            call qcod(1,fbound1,transe,cod2,.true.,over)
+            codfnd=.true.
+            call qcod(1,fbound1,transe,cod2,codfnd,over)
             transe(2,5)=transe(2,5)-cod2(2)+code(2)
             transe(4,5)=transe(4,5)-cod2(4)+code(4)
             call tftmatu(utwiss(1,idp,itwissp(ibe1)),
@@ -495,7 +499,8 @@ c      equivalence (trans2,trans2s)
      $           0.d0,0.d0,
      $           transe2,ibe1,l,.false.,trpt1)
             cod2(1:5)=utwiss(mfitdx:mfitdz, idp,itwk1)
-            call qcod(1,fbound1,trans3,cod2,.true.,over)
+            codfnd=.true.
+            call qcod(1,fbound1,trans3,cod2,codfnd,over)
             trans3(2,5)=trans3(2,5)-cod2(2)+code(2)
             trans3(4,5)=trans3(4,5)-cod2(4)+code(4)
             trans=tmultr45(trans3,transe2)
@@ -524,7 +529,8 @@ c      equivalence (trans2,trans2s)
             fbound1%fb=0.d0
             fbound1%le=k1
             fbound1%fe=0.d0
-            call qcod(1,fbound1,trans2,cod2,.true.,over)
+            codfnd=.true.
+            call qcod(1,fbound1,trans2,cod2,codfnd,over)
             transe(2,5)=transe(2,5)-w*dcode(2)
             transe(4,5)=transe(4,5)-w*dcode(4)
             transe=tmultr45(transe,trans2)

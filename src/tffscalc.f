@@ -25,7 +25,9 @@
 c      include 'DEBUG.inc'
       type (sad_descriptor) kx
       type (ffs_bound) fbound,ibound
-      integer*4 ,intent(out):: ibegin,iqcol(maxcond),lfp(2,maxcond),nqcola1,nqcola,kdp(maxcond)
+c     tffsmatch initializes ibegin; the first iteration reads that value.
+      integer*4 ,intent(inout):: ibegin
+      integer*4 ,intent(out):: iqcol(maxcond),lfp(2,maxcond),nqcola1,nqcola,kdp(maxcond)
       integer*4 i1,i2,i3,i,ix,j,iter,kt,iq,l,maxf,ie,ie1,iv,lout,irtc
       type (ffs_res) ,intent(out):: r,residual1(-ndimmax:ndimmax)
       real*8 ,intent(out):: df(maxcond)

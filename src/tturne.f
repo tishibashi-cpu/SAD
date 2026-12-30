@@ -591,7 +591,7 @@ c              rtaper=(1.d0-dp0+cod(6))
           endif
           call tthine(trans,cod,beam,srot,lele,al,ak1,
      1         cmp%value(ky_DX_THIN),cmp%value(ky_DY_THIN),
-     $         cmp%value(ky_ROT_THIN),.false.)
+     $         cmp%value(ky_ROT_THIN),.false.,l)
 
         case(icSOL)
           call tsole(trans,cod,beam,srot,l,ke,sol,

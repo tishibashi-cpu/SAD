@@ -803,6 +803,7 @@ c     $               'qtwiss-coup-n  ',r1,r2,r3,r4,r1*r4-r2*r3,detp
       call tffsbound1(la,lb,fbound)
 c      write(*,*)'qtrans ',la,lb,la1,lb1,fra,frb
       cod(5)=0.d0
+      codfnd=.false.
       call qcod(1,fbound,trans,cod,codfnd,over)
       return
       end
@@ -828,7 +829,9 @@ c      write(*,*)'qtrans ',la,lb,la1,lb1,fra,frb
       real*8 , target :: tr1(4,5)
       real*8 , pointer :: ptwiss(:,:),tr1v(:)
       real*8 cod(6),trans1(4,5),transb(4,5),transe(4,5),ftwiss(ntwissfun),trans2(4,5),cod00(6)
-      logical*4 ,intent(out):: over,codfnd
+      logical*4 ,intent(out):: over
+c     True on entry requests transport of an already known closed orbit.
+      logical*4 ,intent(inout):: codfnd
       logical*4 stab
       it=0
       r0=1.d100
