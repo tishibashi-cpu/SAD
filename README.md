@@ -3,7 +3,8 @@ This is a fork version of K.Oide's SAD repository.
 
 ## Headless build for Shinku
 
-From a clean checkout with GNU make, a C compiler and gfortran, on Apple Silicon:
+From a clean checkout with GNU make, a C compiler, gfortran and yacc (bison), on
+Apple Silicon (on Linux without `OSTYPE=darwin`):
 
 ```sh
 make -j4 all OSTYPE=darwin USE_X11=NO USE_TCLTK=NO USE_PYTHON=NO

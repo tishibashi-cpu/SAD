@@ -50,6 +50,7 @@ $(OBJDIR)/Makefile:	$(SADMK)/Makefile
 	@cp $(SADMK)/Makefile $(OBJDIR)/Makefile
 
 $(OBJDIR)/config.mk:
+	@mkdir -p $(OBJDIR)
 	@./bin/HostArch -config		>  $(OBJDIR)/config.mk
 	@echo "SADDIR=$(SADDIR)"		>> $(OBJDIR)/config.mk
 ifdef CONF_FILE
