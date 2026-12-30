@@ -208,7 +208,7 @@ $(LIBTAI_OBJDIR)/.configure_done: $(LIBTAI_OBJDIR)/.lndir_done
 
 # Build
 $(LIBTAI_OBJDIR)/.build_done: $(LIBTAI_OBJDIR)/.configure_done
-	(cd $(LIBTAI_OBJDIR); $(MAKE) it && touch $@)
+	(cd $(LIBTAI_OBJDIR); $(MAKE) libtai.a leapsecs check easter yearcal nowutc && touch $@)
 
 $(LIBTAI_OBJDIR)/.post_build_done: $(LIBTAI_OBJDIR)/.build_done
 	(cd $(LIBTAI_OBJDIR); rm -f leapsecs.dat; \

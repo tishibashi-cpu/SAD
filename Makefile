@@ -56,6 +56,13 @@ ifdef CONF_FILE
 	@echo "CONF_FILE=$(CONF_FILE)"	>> $(OBJDIR)/config.mk
 endif
 
+# Populate generated source links before the object make reads its dependencies.
+.PHONY: prepare-gdtoa
+prepare-gdtoa: $(OBJDIR)/Makefile $(OBJDIR)/config.mk
+	@(cd $(OBJDIR); $(MAKE) setup-gdtoa-src)
+	@(cd $(OBJDIR); $(MAKE) setup-gdtoa-gen)
+all_object lib exe all depend doc: prepare-gdtoa
+
 clean distclean mostlyclean depend patch debug \
 	all_object lib exe doc all \
 	tcltk-patch tcltk-build tcltk \

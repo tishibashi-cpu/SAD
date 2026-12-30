@@ -111,6 +111,7 @@ check-port:
 ifeq ($(USE_LIBTAI),YES)
 PRE_PATCH+= libtai-patch
 PRE_BUILD+= $(LIBTAI_INSTALL_TARGET)
+tfDateTAI_.o: $(LIBTAI_INSTALL_TARGET)
 endif
 
 ifeq ($(USE_LIBFFI),YES)
@@ -123,13 +124,16 @@ PRE_PATCH+= tcltk-patch
 PRE_BUILD+= $(TCLTK_INSTALL_TARGET)
 endif
 
-all:	check-port $(PRE_BUILD) exe doc
+all:	check-port $(PRE_BUILD) exe
+ifeq ($(USE_TCLTK),YES)
+all: doc
+endif
 
 setup-gdtoa:	setup-gdtoa-src setup-gdtoa-gen
 
 setup-gdtoa-src:	$(CONTRIB)/gdtoa
 	[ -d $(SRCDIR)/gdtoa ] || mkdir -p $(SRCDIR)/gdtoa
-	(cd $(SRCDIR)/gdtoa; $(BINDIR)/lndir $(CONTRIB)/gdtoa)
+	(cd $(SRCDIR)/gdtoa; $(BINDIR)/lndir ../../contrib/gdtoa)
 
 setup-gdtoa-gen:	arith.h gd_qnan.h
 

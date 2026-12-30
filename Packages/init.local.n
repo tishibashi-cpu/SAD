@@ -4,11 +4,11 @@ Environment@@[{
   {"UNIX95",""},
   {"TCL_LIBRARY",""},
   {"TK_LIBRARY",""},
-  {"KBFRAMEDIR","/home/tmori/work/accelerator/github/SAD/KBFrame"},
-  {"PYTHONPATH","/home/tmori/work/accelerator/github/SAD/Packages/"}
+  {"KBFRAMEDIR",Environment["SAD_ROOTPATH"]//"/KBFrame"},
+  {"PYTHONPATH",Environment["SAD_ROOTPATH"]//"/Packages/"}
   },{1}];
 
-DocumentsDirectory="/home/tmori/work/accelerator/github/SAD/Documents/";
-ExamplesDirectory="/home/tmori/work/accelerator/github/SAD/script/";
+DocumentsDirectory=Environment["SAD_ROOTPATH"]//"/Documents/";
+ExamplesDirectory=Environment["SAD_ROOTPATH"]//"/script/";
 
 ! End of File
